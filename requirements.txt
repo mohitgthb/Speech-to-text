@@ -1,0 +1,28 @@
+# ── Lecture Voice-to-Notes Generator ──
+# Build dependency (must come first — provides pkg_resources for whisper)
+setuptools>=70.0
+
+# Core UI
+streamlit==1.41.1
+
+# Speech-to-text (OpenAI Whisper)
+# NOTE: If this fails, run:  pip install openai-whisper --no-build-isolation
+openai-whisper
+
+# Google Gemini API
+google-generativeai==0.8.4
+
+# PDF generation
+fpdf2==2.8.2
+
+# Audio recording inside Streamlit
+streamlit-webrtc==0.47.9
+av==13.1.0            # needed by streamlit-webrtc for audio frames
+pydub==0.25.1         # audio format conversion
+
+# Environment variable management
+python-dotenv==1.0.1
+
+# Whisper dependency (PyTorch) – install separately if needed:
+# pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121
+# (or use CPU-only: --index-url https://download.pytorch.org/whl/cpu)
