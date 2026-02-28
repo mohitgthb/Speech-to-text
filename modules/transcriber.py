@@ -8,6 +8,7 @@ Supported formats: mp3, wav, m4a, flac, ogg, webm …
 """
 
 import os
+import shutil
 import tempfile
 import whisper
 import streamlit as st
@@ -54,6 +55,17 @@ def transcribe_audio(audio_path: str, model_name: str = DEFAULT_MODEL) -> dict:
     """
     if not os.path.isfile(audio_path):
         raise FileNotFoundError(f"Audio file not found: {audio_path}")
+
+    # Whisper relies on ffmpeg to decode audio files.  Give a clear
+    # message instead of the cryptic "system cannot find the file" error.
+    if shutil.which("ffmpeg") is None:
+        raise RuntimeError(
+            "ffmpeg is not installed or not on PATH. "
+            "Whisper needs ffmpeg to decode audio files.\n"
+            "Install it with:  winget install Gyan.FFmpeg  (Windows) "
+            "or  sudo apt install ffmpeg  (Linux) "
+            "or  brew install ffmpeg  (macOS), then restart the app."
+        )
 
     model = _load_model(model_name)
 

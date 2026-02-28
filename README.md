@@ -51,10 +51,53 @@ Speech-to-text/
 ### 1. Prerequisites
 
 - **Python 3.10+** installed ([download](https://www.python.org/downloads/))
-- **FFmpeg** installed (required by Whisper for audio decoding)
-  - Windows: `winget install ffmpeg` or download from https://ffmpeg.org
-  - macOS: `brew install ffmpeg`
-  - Linux: `sudo apt install ffmpeg`
+- **FFmpeg** installed and on PATH (required by Whisper to decode mp3/wav/m4a files)
+
+  <details>
+  <summary><strong>Windows — Install FFmpeg</strong> (click to expand)</summary>
+
+  **Option A — winget (recommended, easiest):**
+  ```powershell
+  winget install Gyan.FFmpeg
+  ```
+
+  **Option B — manual install:**
+  1. Download the latest **release build** from https://www.gyan.dev/ffmpeg/builds/ (choose `ffmpeg-release-essentials.zip`).
+  2. Extract the zip to a permanent location, e.g. `C:\ffmpeg`.
+  3. Add `C:\ffmpeg\bin` to your **System PATH**:
+     - Press `Win + R` → type `sysdm.cpl` → **Advanced** tab → **Environment Variables**.
+     - Under **System variables**, select `Path` → **Edit** → **New** → paste `C:\ffmpeg\bin`.
+     - Click **OK** on all dialogs.
+  4. **Restart your terminal / VS Code** so the new PATH takes effect.
+
+  </details>
+
+  <details>
+  <summary><strong>macOS — Install FFmpeg</strong></summary>
+
+  ```bash
+  brew install ffmpeg
+  ```
+  </details>
+
+  <details>
+  <summary><strong>Linux — Install FFmpeg</strong></summary>
+
+  ```bash
+  # Debian / Ubuntu
+  sudo apt update && sudo apt install ffmpeg
+
+  # Fedora
+  sudo dnf install ffmpeg
+  ```
+  </details>
+
+  **Verify the installation** (all platforms):
+  ```bash
+  ffmpeg -version
+  ```
+  If you see version info, you're good. If you get *"not recognized"* or *"command not found"*, FFmpeg is not on your PATH — revisit the steps above.
+
 - **Google Gemini API key** — get one free at https://aistudio.google.com/app/apikey
 
 ### 2. Clone / download the project
@@ -157,7 +200,7 @@ You can also paste your Gemini API key directly in the sidebar at runtime.
 
 | Problem | Solution |
 |---------|----------|
-| `FileNotFoundError: ffmpeg` | Install FFmpeg and make sure it's on your PATH |
+| `FileNotFoundError: ffmpeg` / `The system cannot find the file specified` | Install FFmpeg and make sure it's on your PATH (see Prerequisites above). **Restart your terminal** after installing. |
 | `GEMINI_API_KEY is not set` | Add it to `.env` or paste in the sidebar |
 | Whisper is slow | Use `WHISPER_MODEL=tiny` for faster (less accurate) results |
 | Upload size error | Increase `MAX_UPLOAD_MB` in `.env` and `.streamlit/config.toml` |
